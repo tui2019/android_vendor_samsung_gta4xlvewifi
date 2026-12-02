@@ -24366,3 +24366,12 @@
 (genfscon sysfs "/kernel/gpu/gpu_min_clock" (u object_r sysfs_gpu ((s0) (s0))))
 (genfscon sysfs "/kernel/gpu/gpu_model" (u object_r sysfs_gpu ((s0) (s0))))
 (genfscon sysfs "/kernel/gpu/gpu_tmu" (u object_r sysfs_gpu ((s0) (s0))))
+
+;; Samsung sec_battery + SM5714 + USBPD under mainline DT soc@0 (Linux 7.3)
+(allow hal_health_default sysfs_battery_202604 (dir (ioctl read getattr lock open watch watch_reads search)))
+(allow hal_health_default sysfs_batteryinfo_202604 (file (write append)))
+(genfscon sysfs "/devices/platform/soc@0/soc@0:battery/power_supply" (u object_r sysfs_batteryinfo ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/soc@0:battery/power_supply/battery/batt_slate_mode" (u object_r sysfs_battery_writable ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/soc@0:battery/power_supply/battery/lcd" (u object_r sysfs_battery_writable ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/8c0000.geniqup/890000.i2c/i2c-4/4-0049" (u object_r sysfs_batteryinfo ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/ac0000.geniqup/a94000.i2c/i2c-11/11-0033/typec" (u object_r sysfs_typec ((s0) (s0))))
