@@ -24351,3 +24351,18 @@
 (allow kernel_202604 vendor_file_202604 (lnk_file (read getattr)))
 (allow hal_thermal_default self (netlink_generic_socket (read write create getattr setattr bind connect getopt setopt)))
 (allow audioserver_202604 audio_prop_202604 (property_service (set)))
+
+;; CAF Audio ACDB-LOADER DMA-BUF system heap access (Linux 7.3)
+(allow hal_audio_default dmabuf_system_heap_device_202604 (chr_file (ioctl read write open getattr map)))
+(allow hal_audio_default dmabuf_heap_device_202604 (chr_file (ioctl read write open getattr map)))
+
+;; One UI 9 SystemUI (platform_app) UEventObserver netlink socket
+(allow platform_app_202604 self (netlink_kobject_uevent_socket (read create bind setopt getattr getopt)))
+
+;; Samsung CFMS /sys/kernel/gpu telemetry
+(genfscon sysfs "/kernel/gpu/gpu_busy" (u object_r sysfs_gpu ((s0) (s0))))
+(genfscon sysfs "/kernel/gpu/gpu_clock" (u object_r sysfs_gpu ((s0) (s0))))
+(genfscon sysfs "/kernel/gpu/gpu_freq_table" (u object_r sysfs_gpu ((s0) (s0))))
+(genfscon sysfs "/kernel/gpu/gpu_min_clock" (u object_r sysfs_gpu ((s0) (s0))))
+(genfscon sysfs "/kernel/gpu/gpu_model" (u object_r sysfs_gpu ((s0) (s0))))
+(genfscon sysfs "/kernel/gpu/gpu_tmu" (u object_r sysfs_gpu ((s0) (s0))))
